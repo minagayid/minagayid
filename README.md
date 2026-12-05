@@ -38,6 +38,16 @@ I enjoy turning ambiguous problems into clear, reviewable workflows. My current 
 - **Egypt Healthcare Authority** — *Dentist, El Gozayra Family Medicine Unit* (Aug 2022 – Aug 2024)<br>
   Delivered patient-centered dental care in a public primary-care setting and coordinated with multidisciplinary healthcare teams.
 
+## Live project demos
+
+These are public prototypes, not finished products. The demo links below are the easiest place to start.
+
+| Project | What it demonstrates | Try it / source |
+|---|---|---|
+| **HomzDoctor** | A clinician-review workflow. Try the built-in fictional visit and see how intake notes become a structured summary. Demo only; do not enter patient information. | [Visit Summary demo](https://homzdoctor.vercel.app/visit-summary) · [Source](https://github.com/minagayid/homzdoctor) |
+| **Innovator** | A research workspace for developing an idea and tracking supporting literature. The main AI assistant requires your own API key; the public workspace can be explored without one. | [Open the workspace](https://innovator-proxy.vercel.app/) · [Source](https://github.com/minagayid/innovator) |
+| **Genopedia** | An educational and research interface for looking up curated human protein records and their sources. Try human hemoglobin accession `P69905`. Not a diagnostic tool. | [Curated references](https://genopedia-azure.vercel.app/references) · [Source](https://github.com/minagayid/genopedia) |
+
 ## Selected engineering work
 
 **Reliable Agentic AI for High-Stakes Systems** — inspectable workflows, source provenance, failure analysis and evidence-bound review.
