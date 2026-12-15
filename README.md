@@ -40,13 +40,15 @@ I enjoy turning ambiguous problems into clear, reviewable workflows. My current 
 
 ## Live project demos
 
+[Browse all five Atlas Workbench demos](https://atlasworkbench.pages.dev/)
+
 These are public prototypes, not finished products. The demo links below are the easiest place to start.
 
 | Project | What it demonstrates | Try it / source |
 |---|---|---|
-| **HomzDoctor** | A clinician-review workflow. Try the built-in fictional visit and see how intake notes become a structured summary. Demo only; do not enter patient information. | [Visit Summary demo](https://homzdoctor.vercel.app/visit-summary) · [Source](https://github.com/minagayid/homzdoctor) |
-| **Innovator** | A research workspace for developing an idea and tracking supporting literature. The main AI assistant requires your own API key; the public workspace can be explored without one. | [Open the workspace](https://innovator-proxy.vercel.app/) · [Source](https://github.com/minagayid/innovator) |
-| **Genopedia** | An educational and research interface for looking up curated human protein records and their sources. Try human hemoglobin accession `P69905`. Not a diagnostic tool. | [Curated references](https://genopedia-azure.vercel.app/references) · [Source](https://github.com/minagayid/genopedia) |
+| **HomzDoctor** | Try a fictional visit and see how intake notes become a structured summary for clinician review. Demo only; do not enter patient information. | [Fictional visit demo](https://atlasworkbench.pages.dev/projects/homzdoctor/) · [Source](https://github.com/minagayid/homzdoctor) |
+| **Innovator** | Explore a public literature search with a publication-date cutoff and a workspace for organizing supporting evidence. | [Research demo](https://atlasworkbench.pages.dev/projects/innovator/) · [Source](https://github.com/minagayid/innovator) |
+| **Genopedia** | Explore public human protein references, including the experimental 4HHB hemoglobin structure. Research demo, not a diagnostic tool. | [Protein reference demo](https://atlasworkbench.pages.dev/projects/genopedia/) · [Source](https://github.com/minagayid/genopedia) |
 
 ## Selected engineering work
 
