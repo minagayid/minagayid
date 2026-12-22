@@ -4,7 +4,7 @@
 
 # Mina Maged Zekry Gayid
 
-**Former Applied AI Intern · Dentist · Healthcare MBA Candidate**<br>
+**Applied AI & Agent Evaluation · Dentist · Healthcare MBA Candidate**<br>
 Egypt · Open to remote opportunities
 
 [![Portfolio](https://img.shields.io/badge/Portfolio-minagayid.github.io-0a7476?style=flat&logo=googlechrome&logoColor=white)](https://minagayid.github.io)
@@ -16,23 +16,14 @@ Egypt · Open to remote opportunities
 
 ---
 
-## 👋 About
+I run Happy Dental Clinic in Egypt and build AI tools that people can inspect. In a clinic, a summary is useful only if the reviewer can see what the patient said, what the system inferred, and what still needs checking. That distinction shapes how I design and test software.
 
-I previously worked as an **Applied AI Intern at FlyRank AI**; I am also a dentist, owner of Happy Dental Clinic, and MBA candidate in Hospital and Healthcare Facilities Administration. My work sits at the intersection of **healthcare, business operations, data, and practical AI**.
+**Start here** · [Inspect agent failures](https://github.com/minagayid/agent-eval-lab) · [Read the benchmark report](https://minagayid.github.io/benchmarks/) · [Explore dental CAD](https://github.com/minagayid/procad)
 
-I enjoy turning ambiguous problems into clear, reviewable workflows. My current focus includes Claude and Claude API fundamentals, prompt engineering, AI workflow design, structured research and file workflows, output evaluation, and responsible AI use with human review in the loop.
-
-## 🧭 Current focus
-
-- Building practical AI fluency through FlyRank AI and Anthropic Academy coursework
-- Exploring AI-assisted workflows for research, content, organic growth, and repeatable business processes
-- Connecting clinical and healthcare-operations context with data-informed problem solving
-- Open to remote internships and projects in applied AI, agent evaluation, healthcare technology, and data-focused work
-
-## 💼 Experience
+## Experience
 
 - **FlyRank AI** — *Applied AI Intern* (Jun 2026 – Sep 2026)<br>
-  Apply Claude and prompt-engineering techniques to structured research, file-based tasks, and practical business workflows. Evaluate outputs for relevance, limitations, and responsible use.
+  Applied Claude and prompt-engineering techniques to structured research, file-based tasks, and practical business workflows. Evaluated outputs for relevance, limitations, and responsible use.
 - **Happy Dental Clinic** — *Owner & Dentist* (Aug 2023 – present)<br>
   Own and operate a patient-centered dental clinic while managing clinical care, scheduling, patient communication, supplies, records, and service delivery.
 - **Egypt Healthcare Authority** — *Dentist, El Gozayra Family Medicine Unit* (Aug 2022 – Aug 2024)<br>
@@ -40,15 +31,19 @@ I enjoy turning ambiguous problems into clear, reviewable workflows. My current 
 
 ## Live project demos
 
-[Browse all five Atlas Workbench demos](https://atlasworkbench.pages.dev/)
+[Browse Atlas Workbench](https://atlasworkbench.pages.dev/)
 
 These are public prototypes, not finished products. The demo links below are the easiest place to start.
 
 | Project | What it demonstrates | Try it / source |
 |---|---|---|
-| **HomzDoctor** | Try a fictional visit and see how intake notes become a structured summary for clinician review. Demo only; do not enter patient information. | [Fictional visit demo](https://atlasworkbench.pages.dev/projects/homzdoctor/) · [Source](https://github.com/minagayid/homzdoctor) |
+| **HomzDoctor** | Try a fictional visit and see how intake notes become a structured summary for clinician review. Demo only. do not enter patient information. | [Fictional visit demo](https://atlasworkbench.pages.dev/projects/homzdoctor/) · [Source](https://github.com/minagayid/homzdoctor) |
 | **Innovator** | Explore a public literature search with a publication-date cutoff and a workspace for organizing supporting evidence. | [Research demo](https://atlasworkbench.pages.dev/projects/innovator/) · [Source](https://github.com/minagayid/innovator) |
 | **Genopedia** | Explore public human protein references, including the experimental 4HHB hemoglobin structure. Research demo, not a diagnostic tool. | [Protein reference demo](https://atlasworkbench.pages.dev/projects/genopedia/) · [Source](https://github.com/minagayid/genopedia) |
+
+## 3D design and imaging
+
+[ProCAD](https://github.com/minagayid/procad) covers dental mesh inspection and crown previews. [MedCAD](https://github.com/minagayid/medcad) explores prosthetic geometry. Both are non-clinical prototypes. See the separate [sparse-view tooth reconstruction experiment](https://huggingface.co/minagayid/procad-toothfairy2-sparse-view) for model details.
 
 ## Selected engineering work
 
@@ -58,7 +53,7 @@ These are public prototypes, not finished products. The demo links below are the
 |---|---|---|
 | [Agent Eval Lab](https://github.com/minagayid/agent-eval-lab) | FastAPI/React, trace metrics, JSON/HTML and regression checks | 100 synthetic fixture variants; scripted controls, not LLM results |
 | [Personizer](https://github.com/minagayid/personizer) | Skill registry, states, allowlists, bounded execution, exact approval seam | Synthetic local protocol workflows |
-| [NovaDB](https://github.com/minagayid/novadb-engine) | Provenance metadata, scope protection, TTL and durable reopen checks | Local storage contract; comparative database claims pending |
+| [NovaDB](https://github.com/minagayid/novaDB) | Provenance metadata, scope protection, TTL and durable reopen checks | Local storage contract; comparative database claims pending |
 | [Radiograph Ready](https://github.com/minagayid/AIih_2026) | Weak-label quality baseline and patient/image split validator | Research only; expert/patient/external validation pending |
 | [Genopedia](https://github.com/minagayid/genopedia) / [Neurapedia](https://github.com/minagayid/neurapedia) | Source hashes and retrieval metrics / overlap and calibration metrics | Offline research contracts; independent labels pending |
 | [Robotics simulator](https://github.com/minagayid/robotic-surgery) | Eight deterministic safety control/fault scenarios | Simulation only; no device or clinical claim |
