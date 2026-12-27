@@ -11,7 +11,7 @@ jobs:
     timeout-minutes: 10
     strategy:
       fail-fast: false
-      max-parallel: 3
+      max-parallel: 4
       matrix:
         include: [{"repo":"UFO","ref":"eb76574827fd36d6041d79fc8314f3e94107cf89","dir":"."},{"repo":"RAA","ref":"6ace37cde3414932e94538241ed81467a91bfefa","dir":"frontend"},{"repo":"infographicx","ref":"4e04dfda8e90b32f4b545047f76b060a343936bd","dir":"frontend"},{"repo":"unibox","ref":"32d31c35118f8dba51c67bc795d31c6692be27fa","dir":"frontend"},{"repo":"AIih_2026","ref":"014b29f108d363c0c15d401571e7d6499aa7045b","dir":"."},{"repo":"clinic-automation-sprint","ref":"c262f3d4d63775d6fea38cc5e0dcffa190384586","dir":"."},{"repo":"release-dependencies-for-jira","ref":"f74053bd5117c023641b856186084f6b01b16aa8","dir":"static/release-dependencies"}]
     steps:
