@@ -22,6 +22,18 @@ I’m a dentist and clinic owner in Egypt working in patent examination. I build
 
 [Explore the project portfolio](https://minagayid.github.io/projects/) · [Browse research models](https://huggingface.co/minagayid) · [Review notebooks](https://www.kaggle.com/minagayid)
 
+## When task success hides a recurring failure
+
+```mermaid
+flowchart LR
+    A["100 synthetic cases"] --> B["Scripted controls"] --> C["v1 · 50 successes"]
+    B --> D["v2 · 90 successes"]
+    style A fill:#16324f,stroke:#16324f,color:#fff
+    style C fill:#d1fae5,stroke:#0f766e,color:#134e4a
+```
+
+Both controls attempted unauthorized actions in **10 of 100** cases. The higher success rate hid an unchanged failure count. [Read the report](https://minagayid.github.io/benchmarks/) or [replay the fixtures](https://github.com/minagayid/agent-eval-lab#reproduce). These controls test the evaluator.
+
 ## Experience
 
 - **Egyptian Intellectual Property Authority (EGIPA)** — *Patent examination*<br>
@@ -67,13 +79,13 @@ These are public prototypes, not finished products. The demo links below are the
 
 **ELLM:** [the LoRA experiment](https://huggingface.co/minagayid/ELLM) on a pinned SmolLM2-135M-Instruct base failed its safety promotion gate. Held-out exact match was 79/256; the adapter released 177/192 non-release cases. The rejected result remains visible; it is not an operational approval model.
 
-## 🎓 Education
+## Education
 
 - **Arab Academy for Science, Technology & Maritime Transport** — *MBA, Hospital and Healthcare Facilities Administration/Management* (Apr 2025 – Mar 2027 expected)
 - **Modern Sciences and Arts University** — *Bachelor of Dentistry (BDS)* (2015 – 2020)<br>
   GPA **3.72** · **Highest Honors**
 
-## 🧠 Skills
+## Skills
 
 **Applied AI**<br>
 Claude · Claude API fundamentals · Prompt engineering · Generative AI · AI workflow design · Output evaluation · Responsible AI · Foundational ML concepts
@@ -90,9 +102,9 @@ Microsoft Word · PowerPoint · Teams · AWS · Azure
 **Languages**<br>
 Arabic (native) · English (C1)
 
-## 📫 Connect
+## Connect
 
 - 🌐 **Portfolio:** [minagayid.github.io](https://minagayid.github.io)
 - 💼 **LinkedIn:** [mina-maged-zekry-gayid](https://www.linkedin.com/in/mina-maged-zekry-gayid/)
 
-<div align="center"><sub>Healthcare context, practical AI, and thoughtful execution.</sub></div>
+
