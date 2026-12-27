@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="assets/mina-headshot-suit.jpg" width="180" alt="Mina Gaied" style="border-radius:50%" />
+<img src="assets/mina-headshot-suit.jpg" width="180" alt="Mina Gayid" style="border-radius:50%" />
 
-# Mina Gaied
+# Mina Gayid
 
 **Patent examination · Dentistry · Applied AI and agent evaluation**<br>
 Egypt · Open to remote opportunities
