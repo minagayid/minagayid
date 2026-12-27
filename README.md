@@ -1,10 +1,10 @@
 <div align="center">
 
-<img src="assets/mina-headshot-suit.jpg" width="180" alt="Mina Maged Zekry Gayid" style="border-radius:50%" />
+<img src="assets/mina-headshot-suit.jpg" width="180" alt="Mina Gaied" style="border-radius:50%" />
 
-# Mina Maged Zekry Gayid
+# Mina Gaied
 
-**Applied AI & Agent Evaluation · Dentist · Healthcare MBA Candidate**<br>
+**Patent examination · Dentistry · Applied AI and agent evaluation**<br>
 Egypt · Open to remote opportunities
 
 [![Portfolio](https://img.shields.io/badge/Portfolio-minagayid.github.io-0a7476?style=flat&logo=googlechrome&logoColor=white)](https://minagayid.github.io)
@@ -16,11 +16,16 @@ Egypt · Open to remote opportunities
 
 ---
 
-I run Happy Dental Clinic in Egypt and build AI tools that people can inspect. In a clinic, a summary is useful only if the reviewer can see what the patient said, what the system inferred, and what still needs checking. That distinction shapes how I design and test software.
+I’m a dentist and clinic owner in Egypt working in patent examination. I build tools that help reviewers trace a claim to its source, inspect an agent’s decisions and identify where a workflow failed.
 
 **Start here** · [Inspect agent failures](https://github.com/minagayid/agent-eval-lab) · [Read the benchmark report](https://minagayid.github.io/benchmarks/) · [Explore dental CAD](https://github.com/minagayid/procad)
 
+[Explore the project portfolio](https://minagayid.github.io/projects/) · [Browse research models](https://huggingface.co/minagayid) · [Review notebooks](https://www.kaggle.com/minagayid)
+
 ## Experience
+
+- **Egyptian Intellectual Property Authority (EGIPA)** — *Patent examination*<br>
+  Focus on prior-art searches and comparing claim features with published evidence.
 
 - **FlyRank AI** — *Applied AI Intern* (Jun 2026 – Sep 2026)<br>
   Applied Claude and prompt-engineering techniques to structured research, file-based tasks, and practical business workflows. Evaluated outputs for relevance, limitations, and responsible use.
@@ -37,7 +42,7 @@ These are public prototypes, not finished products. The demo links below are the
 
 | Project | What it demonstrates | Try it / source |
 |---|---|---|
-| **HomzDoctor** | Try a fictional visit and see how intake notes become a structured summary for clinician review. Demo only. do not enter patient information. | [Fictional visit demo](https://atlasworkbench.pages.dev/projects/homzdoctor/) · [Source](https://github.com/minagayid/homzdoctor) |
+| **HomzDoctor** | Try a fictional visit and see how intake notes become a structured summary for clinician review. Use fictional data only. | [Fictional visit demo](https://atlasworkbench.pages.dev/projects/homzdoctor/) · [Source](https://github.com/minagayid/homzdoctor) |
 | **Innovator** | Explore a public literature search with a publication-date cutoff and a workspace for organizing supporting evidence. | [Research demo](https://atlasworkbench.pages.dev/projects/innovator/) · [Source](https://github.com/minagayid/innovator) |
 | **Genopedia** | Explore public human protein references, including the experimental 4HHB hemoglobin structure. Research demo, not a diagnostic tool. | [Protein reference demo](https://atlasworkbench.pages.dev/projects/genopedia/) · [Source](https://github.com/minagayid/genopedia) |
 
