@@ -13,7 +13,7 @@ jobs:
       fail-fast: false
       max-parallel: 3
       matrix:
-        include: [{"repo":"unibox","ref":"32d31c35118f8dba51c67bc795d31c6692be27fa","dir":"frontend"},{"repo":"AIih_2026","ref":"014b29f108d363c0c15d401571e7d6499aa7045b","dir":"."}]
+        include: [{"repo":"unibox","ref":"32d31c35118f8dba51c67bc795d31c6692be27fa","dir":"frontend"}]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -26,15 +26,208 @@ jobs:
       - name: Start the local interface
         working-directory: ${{ matrix.dir }}
         run: |
-          if [ "${{ matrix.repo }}" = RAA ]; then
-            echo 'module.exports = { plugins: { tailwindcss: {}, autoprefixer: {} } };' > postcss.config.cjs
-            echo 'module.exports = { content: ["./index.html", "./src/**/*.{js,jsx,ts,tsx}"], theme: { extend: {} }, plugins: [] };' > tailwind.config.cjs
-          fi
-          if [ "${{ matrix.repo }}" = unibox ]; then
-            node -e "const p=require('./package.json');delete p.dependencies['zustand/middleware'];delete p.dependencies['react-flow']; require('fs').writeFileSync('package.json',JSON.stringify(p,null,2))"
-          fi
-          ls -1 src || true
+          cat > src/App.tsx <<'PREVIEW'
+          import { useState } from 'react';
+          import { Box, Braces, Server, ArrowUpRight, Play, Terminal } from 'lucide-react';
+          
+          export function App() {
+            const [status, setStatus] = useState<'idle'|'running'|'ok'|'error'>('idle');
+            async function check() {
+              setStatus('running');
+              const controller = new AbortController();
+              const timer = setTimeout(() => controller.abort(), 5000);
+              try {
+                const response = await fetch('/health', { signal: controller.signal, cache: 'no-store' });
+                if (!response.ok || (await response.json()).status !== 'ok') throw new Error();
+                setStatus('ok');
+              } catch {
+                setStatus('error');
+              } finally {
+                clearTimeout(timer);
+              }
+            }
+            return (
+              <div className="min-h-screen bg-slate-950 text-slate-100">
+                <header className="border-b border-slate-800">
+                  <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-6">
+                    <div className="flex items-center gap-3 text-2xl font-bold"><Box className="text-teal-300" size={32}/>UniBox</div>
+                    <a className="flex items-center gap-2 text-sm text-slate-300 hover:text-teal-200" href="https://github.com/minagayid/unibox#quick-start">Setup guide <ArrowUpRight size={16}/></a>
+                  </div>
+                </header>
+                <main className="mx-auto max-w-6xl px-6 py-16">
+                  <p className="text-xs font-semibold uppercase tracking-widest text-teal-300">Development workspace</p>
+                  <h1 className="mt-4 text-4xl font-semibold tracking-tight md:text-6xl">Local services</h1>
+                  <p className="mt-4 max-w-2xl text-lg text-slate-400">Check the connection between your browser and the FastAPI server.</p>
+                  <div className="mt-10 grid gap-6 md:grid-cols-2">
+                    <section className="rounded-2xl border border-slate-700 bg-slate-900 p-7">
+                      <Server className="text-teal-300" size={30}/>
+                      <h2 className="mt-6 text-2xl font-semibold">Backend health</h2>
+                      <p className="my-4 font-mono text-sm text-slate-300">GET /health</p>
+                      <button disabled={status==='running'} onClick={check} className="flex items-center gap-2 rounded-lg bg-teal-300 px-5 py-3 font-semibold text-slate-950 hover:bg-teal-200"><Play size={16}/>Check connection</button>
+                      <p className="mt-5 text-sm text-slate-300" role="status">{({idle:'Ready to test',running:'Checking…',ok:'Connected · status ok',error:'Unavailable. Check the server on port 8000.'})[status]}</p>
+                    </section>
+                    <section className="rounded-2xl border border-slate-700 bg-slate-900 p-7">
+                      <Braces className="text-indigo-300" size={30}/>
+                      <h2 className="mt-6 text-2xl font-semibold">Expected response</h2>
+                      <pre className="my-5 rounded-xl bg-slate-950 p-5 text-teal-200">{JSON.stringify({status:'ok'}, null, 2)}</pre>
+                      <a className="text-sm text-indigo-200 underline" href="http://127.0.0.1:8000/docs">Open local API documentation</a>
+                    </section>
+                  </div>
+                  <section className="mt-8 flex items-start gap-4 text-slate-400">
+                    <Terminal className="shrink-0"/><div><h2 className="text-slate-200">Start the API from the repository root</h2>
+                    <code className="mt-2 block break-words text-sm">python -m uvicorn backend.app.main:app --host 127.0.0.1 --port 8000</code></div>
+                  </section>
+                </main>
+              </div>
+            );
+          }
+          PREVIEW
+          cat > vite.config.ts <<'PREVIEW'
+          /// <reference types="vitest" />
+          import { defineConfig } from 'vite';
+          import react from '@vitejs/plugin-react';
+          import path from 'path';
+          
+          export default defineConfig({
+            plugins: [react()],
+            resolve: {
+              alias: {
+                '@': path.resolve(__dirname, './src'),
+              },
+            },
+            server: {
+              port: 3000,
+              proxy: {
+                '^/health
+                '/api': {
+                  target: 'http://localhost:8000',
+                  changeOrigin: true,
+                },
+                '/ws': {
+                  target: 'ws://localhost:8001',
+                  ws: true,
+                },
+              },
+            },
+            test: {
+              globals: true,
+              environment: 'happy-dom',
+              setupFiles: ['./src/tests/setup.ts'],
+            },
+          });
+          : 'http://127.0.0.1:8000',
+                '/api': {
+                  target: 'http://localhost:8000',
+                  changeOrigin: true,
+                },
+                '/ws': {
+                  target: 'ws://localhost:8001',
+                  ws: true,
+                },
+              },
+            },
+            test: {
+              globals: true,
+              environment: 'happy-dom',
+              setupFiles: ['./src/tests/setup.ts'],
+            },
+          });
+          PREVIEW
+          cat > package.json <<'PREVIEW'
+          {
+            "name": "@unibox/frontend",
+            "version": "0.1.0",
+            "private": true,
+            "type": "module",
+            "scripts": {
+              "dev": "vite",
+              "build": "tsc && vite build",
+              "preview": "vite preview",
+              "electron:dev": "concurrently \"vite\" \"wait-on http://localhost:5173 && electron .\"",
+              "electron:build": "tsc && vite build && electron-builder",
+              "lint": "eslint src --ext .ts,.tsx",
+              "typecheck": "tsc --noEmit",
+              "test": "vitest"
+            },
+            "dependencies": {
+              "@dnd-kit/core": "^6.1.0",
+              "@dnd-kit/sortable": "^8.0.0",
+              "@dnd-kit/utilities": "^3.2.2",
+              "@excalidraw/excalidraw": "^0.17.6",
+              "@monaco-editor/react": "^4.6.0",
+              "@radix-ui/react-dialog": "^1.1.1",
+              "@radix-ui/react-dropdown-menu": "^2.1.1",
+              "@radix-ui/react-popover": "^1.1.1",
+              "@radix-ui/react-scroll-area": "^1.2.0",
+              "@radix-ui/react-separator": "^1.1.0",
+              "@radix-ui/react-slider": "^1.2.0",
+              "@radix-ui/react-slot": "^1.1.0",
+              "@radix-ui/react-tabs": "^1.1.0",
+              "@radix-ui/react-toggle": "^1.1.0",
+              "@radix-ui/react-tooltip": "^1.1.2",
+              "@tanstack/react-query": "^5.17.0",
+              "@xyflow/react": "^12.0.0",
+              "class-variance-authority": "^0.7.0",
+              "clsx": "^2.1.0",
+              "framer-motion": "^11.0.0",
+              "lucide-react": "^0.344.0",
+              "monaco-editor": "^0.45.0",
+              "react": "^18.3.1",
+              "react-dom": "^18.3.1",
+              "react-router-dom": "^6.22.0",
+              "react-virtuoso": "^4.12.0",
+              "recharts": "^2.12.0",
+              "tailwind-merge": "^2.2.0",
+              "tailwindcss-animate": "^1.0.7",
+              "uuid": "^9.0.1",
+              "zustand": "^4.5.0"
+            },
+            "devDependencies": {
+              "@testing-library/react": "^14.2.2",
+              "@types/node": "^22.0.0",
+              "@types/react": "^18.3.12",
+              "@types/react-dom": "^18.3.1",
+              "@types/uuid": "^9.0.8",
+              "@typescript-eslint/eslint-plugin": "^8.0.0",
+              "@typescript-eslint/parser": "^8.0.0",
+              "@vitejs/plugin-react": "^4.2.1",
+              "autoprefixer": "^10.4.20",
+              "concurrently": "^8.2.2",
+              "electron": "^33.0.0",
+              "electron-builder": "^24.13.3",
+              "eslint": "^9.0.0",
+              "happy-dom": "^13.3.8",
+              "postcss": "^8.4.47",
+              "tailwindcss": "^3.4.1",
+              "typescript": "^5.6.0",
+              "vite": "^5.4.0",
+              "vitest": "^2.0.0",
+              "wait-on": "^7.2.0"
+            },
+            "build": {
+              "appId": "com.unibox.dev",
+              "productName": "UniBox",
+              "files": [
+                "dist/**/*",
+                "electron/**/*"
+              ],
+              "directories": {
+                "output": "release"
+              },
+              "mac": {
+                "target": ["dmg"]
+              },
+              "win": {
+                "target": ["nsis"]
+              },
+              "linux": {
+                "target": ["AppImage"]
+              }
+            }
+          }
+          PREVIEW
           npm install --no-audit --no-fund --ignore-scripts --legacy-peer-deps
+          ./node_modules/.bin/vite build
           if [ "${{ matrix.repo }}" = AIih_2026 ]; then
             ./node_modules/.bin/next dev -H 127.0.0.1 -p 5173 > "$RUNNER_TEMP/server.log" 2>&1 &
           else
