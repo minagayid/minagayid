@@ -22,6 +22,17 @@ I’m a dentist and clinic owner in Egypt working in patent examination. I build
 
 [Explore the project portfolio](https://minagayid.github.io/projects/) · [Browse research models](https://huggingface.co/minagayid) · [Review notebooks](https://www.kaggle.com/minagayid)
 
+## Project gallery
+
+Select a preview to open the code and setup instructions.
+
+<table>
+<tr><td width="50%" valign="top"><a href="https://github.com/minagayid/medcad"><img alt="Transtibial socket with the geometry controls open" width="100%" src="https://raw.githubusercontent.com/minagayid/medcad/776b45cdb656778dbd7c4f064ba278bd63f2f40f/docs/previews/overview.jpg" /></a><br><a href="https://github.com/minagayid/medcad"><strong>MedCAD</strong></a><br>Inspect a socket and adjust its geometry</td><td width="50%" valign="top"><a href="https://github.com/minagayid/infographicx"><img alt="World atlas showing a location in Manhattan" width="100%" src="https://raw.githubusercontent.com/minagayid/infographicx/24a240eb19ced7116d6d0abf2df83b3cea428791/docs/previews/overview.jpg" /></a><br><a href="https://github.com/minagayid/infographicx"><strong>InfographicX</strong></a><br>Explore locations and follow a source</td></tr>
+<tr><td width="50%" valign="top"><a href="https://github.com/minagayid/UFO"><img alt="Forecast dashboard with sample revenue and expense charts" width="100%" src="https://raw.githubusercontent.com/minagayid/UFO/44e7d067cec0e361dac66026b5532d287301920e/docs/previews/overview.jpg" /></a><br><a href="https://github.com/minagayid/UFO"><strong>UFO</strong></a><br>Compare forecasts using synthetic revenue</td><td width="50%" valign="top"><a href="https://github.com/minagayid/clinic-automation-sprint"><img alt="Clinic inquiry form" width="100%" src="https://raw.githubusercontent.com/minagayid/clinic-automation-sprint/f8185c9bb70119ee07e7159b458fe90c61b87734/docs/previews/overview.jpg" /></a><br><a href="https://github.com/minagayid/clinic-automation-sprint"><strong>Clinic Automation</strong></a><br>Try a fictional inquiry</td></tr>
+</table>
+
+[Browse more interfaces and reports](https://minagayid.github.io/projects/)
+
 ## When task success hides a recurring failure
 
 ```mermaid
