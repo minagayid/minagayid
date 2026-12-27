@@ -13,7 +13,7 @@ jobs:
       fail-fast: false
       max-parallel: 3
       matrix:
-        include: [{"repo":"UFO","ref":"eb76574827fd36d6041d79fc8314f3e94107cf89","dir":"."},{"repo":"RAA","ref":"6ace37cde3414932e94538241ed81467a91bfefa","dir":"frontend"},{"repo":"unibox","ref":"32d31c35118f8dba51c67bc795d31c6692be27fa","dir":"frontend"},{"repo":"AIih_2026","ref":"014b29f108d363c0c15d401571e7d6499aa7045b","dir":"."},{"repo":"clinic-automation-sprint","ref":"c262f3d4d63775d6fea38cc5e0dcffa190384586","dir":"."}]
+        include: [{"repo":"unibox","ref":"32d31c35118f8dba51c67bc795d31c6692be27fa","dir":"frontend"},{"repo":"AIih_2026","ref":"014b29f108d363c0c15d401571e7d6499aa7045b","dir":"."}]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -31,8 +31,9 @@ jobs:
             echo 'module.exports = { content: ["./index.html", "./src/**/*.{js,jsx,ts,tsx}"], theme: { extend: {} }, plugins: [] };' > tailwind.config.cjs
           fi
           if [ "${{ matrix.repo }}" = unibox ]; then
-            node -e "const p=require('./package.json');delete p.dependencies['zustand/middleware']; require('fs').writeFileSync('package.json',JSON.stringify(p,null,2))"
+            node -e "const p=require('./package.json');delete p.dependencies['zustand/middleware'];delete p.dependencies['react-flow']; require('fs').writeFileSync('package.json',JSON.stringify(p,null,2))"
           fi
+          ls -1 src || true
           npm install --no-audit --no-fund --ignore-scripts --legacy-peer-deps
           if [ "${{ matrix.repo }}" = AIih_2026 ]; then
             ./node_modules/.bin/next dev -H 127.0.0.1 -p 5173 > "$RUNNER_TEMP/server.log" 2>&1 &
@@ -56,10 +57,10 @@ jobs:
               const page=await browser.newPage({viewport:{width:1440,height:940}});
               await page.route('**/*',route=>['127.0.0.1','localhost'].includes(new URL(route.request().url()).hostname)?route.continue():route.abort());
               page.on('pageerror',e=>console.log(e.message.slice(0,170)));
-              await page.goto('http://127.0.0.1:5173/',{timeout:45000});
+              await page.goto('http://127.0.0.1:5173/'+('${{ matrix.repo }}'==='AIih_2026'?'AIih_2026/':''),{timeout:45000});
               await page.waitForTimeout(5500);
               console.log(await page.title(),(await page.locator('body').innerText()).slice(0,160));
-              await page.screenshot({path:'preview.jpg',quality:90});
+              await page.addStyleTag({content:'nextjs-portal{display:none!important}'});await page.screenshot({path:'preview.jpg',quality:90});
             } finally {await browser.close()}
           })()
           JS
