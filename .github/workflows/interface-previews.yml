@@ -1,0 +1,55 @@
+name: Portfolio interface previews
+on:
+  push:
+    branches: [docs/interface-previews-20261227]
+    paths: ['.github/workflows/interface-previews.yml']
+permissions:
+  contents: read
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        include: [{"repo":"UFO","ref":"eb76574827fd36d6041d79fc8314f3e94107cf89","dir":"."},{"repo":"RAA","ref":"6ace37cde3414932e94538241ed81467a91bfefa","dir":"frontend"},{"repo":"infographicx","ref":"4e04dfda8e90b32f4b545047f76b060a343936bd","dir":"frontend"},{"repo":"unibox","ref":"32d31c35118f8dba51c67bc795d31c6692be27fa","dir":"frontend"},{"repo":"AIih_2026","ref":"014b29f108d363c0c15d401571e7d6499aa7045b","dir":"."},{"repo":"clinic-automation-sprint","ref":"c262f3d4d63775d6fea38cc5e0dcffa190384586","dir":"."},{"repo":"release-dependencies-for-jira","ref":"f74053bd5117c023641b856186084f6b01b16aa8","dir":"static/release-dependencies"}]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: minagayid/${{ matrix.repo }}
+          ref: ${{ matrix.ref }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Start the local interface
+        working-directory: ${{ matrix.dir }}
+        run: |
+          npm install --no-audit --no-fund --ignore-scripts --legacy-peer-deps
+          npm run dev -- --host 127.0.0.1 > "$RUNNER_TEMP/server.log" 2>&1 &
+      - name: Capture the first screen
+        run: |
+          cd "$RUNNER_TEMP"
+          npm install --no-audit --no-fund playwright@1.56.1
+          node <<'JS'
+          const {chromium}=require('playwright');
+          (async()=>{
+            const browser=await chromium.launch({channel:'chrome'});
+            try {
+              const page=await browser.newPage({viewport:{width:1440,height:940}});
+              await page.route('**/*',route=>['127.0.0.1','localhost'].includes(new URL(route.request().url()).hostname)?route.continue():route.abort());
+              for(const port of [5173,3000,5174,5000]){
+                try {await page.goto('http://127.0.0.1:'+port,{timeout:20000});break} catch {}
+              }
+              await page.waitForTimeout(4500);
+              console.log(await page.title(),(await page.locator('body').innerText()).slice(0,160));
+              await page.screenshot({path:'preview.jpg',quality:90});
+            } finally {await browser.close()}
+          })()
+          JS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: preview-${{ matrix.repo }}
+          path: ${{ runner.temp }}/preview.jpg
+          retention-days: 1
