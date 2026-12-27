@@ -98,24 +98,7 @@ jobs:
             server: {
               port: 3000,
               proxy: {
-                '^/health
-                '/api': {
-                  target: 'http://localhost:8000',
-                  changeOrigin: true,
-                },
-                '/ws': {
-                  target: 'ws://localhost:8001',
-                  ws: true,
-                },
-              },
-            },
-            test: {
-              globals: true,
-              environment: 'happy-dom',
-              setupFiles: ['./src/tests/setup.ts'],
-            },
-          });
-          : 'http://127.0.0.1:8000',
+                '^/health$': 'http://127.0.0.1:8000',
                 '/api': {
                   target: 'http://localhost:8000',
                   changeOrigin: true,
